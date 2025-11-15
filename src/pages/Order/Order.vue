@@ -2,10 +2,32 @@
   <div>
     <section class="order">
       <HeaderTop title="订单列表"/>
-      <section class="order_no_login">
+      <section v-if="!userInfo._id" class="order_no_login">
         <img src="./images/person.png">
         <h3>登录后查看外卖订单</h3>
-        <button>立即登陆</button>
+        <button @click="$router.push('/login')">立即登陆</button>
+      </section>
+      <section v-else class="order_list">
+        <div v-for="order in orders" :key="order.id" class="order_item">
+          <div class="order_header">
+            <span class="order_status">{{order.status}}</span>
+            <span class="order_time">{{order.createTime}}</span>
+          </div>
+          <div class="order_goods">
+            <div v-for="food in order.foods" :key="food.name" class="food_item">
+              <span>{{food.name}}</span>
+              <span>{{food.count}}份</span>
+              <span>¥{{food.price * food.count}}</span>
+            </div>
+          </div>
+          <div class="order_footer">
+            <span class="total_price">总金额：¥{{order.totalPrice}}</span>
+            <button class="order_btn">查看详情</button>
+          </div>
+        </div>
+        <div v-if="orders.length === 0" class="no_orders">
+          <h3>暂无订单记录</h3>
+        </div>
       </section>
     </section>
   </div>
@@ -13,9 +35,32 @@
 
 <script>
 import HeaderTop from '../../components/HeaderTop/HeaderTop.vue'
+import {mapState} from 'vuex'
+import {reqOrders} from '../../api'
 export default {
   components: {
     HeaderTop
+  },
+  computed: {
+    ...mapState(['userInfo'])
+  },
+  data () {
+    return {
+      orders: []
+    }
+  },
+  mounted () {
+    this.loadOrders()
+  },
+  methods: {
+    async loadOrders () {
+      if (this.userInfo._id) {
+        const result = await reqOrders(this.userInfo._id)
+        if (result.code === 0) {
+          this.orders = result.data
+        }
+      }
+    }
   }
 }
 </script>
@@ -65,7 +110,8 @@ export default {
           color #fff
     .order_no_login
       padding-top 140px
-      width 60%
+        width 60%
+
       margin 0 auto
       text-align center
       >img
@@ -85,4 +131,44 @@ export default {
         outline none
         border-radius 5px
         padding 10px 20px
+    .order_list
+      margin-top 45px
+      .order_item
+        border-bottom 1px solid #eee
+        padding 10px
+      .order_header
+        display flex
+        justify-content space-between
+        align-items center
+        margin-bottom 10px
+        .order_status
+          color #02a774
+          font-weight bold
+        .order_time
+          color #999
+      .order_goods
+        .food_item
+          display flex
+          justify-content space-between
+          align-items center
+          margin-bottom 5px
+      .order_footer
+        display flex
+        justify-content space-between
+        align-items center
+        margin-top 10px
+        .total_price
+          color #f00
+          font-weight bold
+        .order_btn
+          background #02a774
+          color #fff
+          border 0
+          outline none
+          border-radius 3px
+          padding 5px 10px
+      .no_orders
+        text-align center
+        padding 50px 0
+        color #999
 </style>
