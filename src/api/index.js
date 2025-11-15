@@ -32,8 +32,14 @@ export const reqLoginByPhone = (phone, code) => ajax(BASE_URL + '/login_sms', {p
 // [9、根据会话获取用户信息](#9根据会话获取用户信息)<br/>
 export const reqUserInfo = () => ajax(BASE_URL + '/userinfo')
 
-// [10、用户登出](#10用户登出)<br/>
+// [10、用户登出](#10用户登出)<br/>// 用户登出
 export const reqLogOut = () => ajax(BASE_URL + '/logout')
+
+// 提交订单
+export const reqSubmitOrder = (order) => ajax(BASE_URL + '/submit_order', order, 'POST')
+
+// 获取订单列表
+export const reqOrders = (userId) => ajax(BASE_URL + `/orders/${userId}`)
 
 // 获取商品
 export const reqShopGoods = () => ajax('/shop_goods')
