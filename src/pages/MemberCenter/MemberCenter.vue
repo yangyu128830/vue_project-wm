@@ -4,7 +4,7 @@
     <div class="member-content">
       <div class="member-info">
         <div class="avatar">
-          <img src="../../assets/default-avatar.png" alt="">
+          <img src="../../assets/default-avatar.svg" alt="">
         </div>
         <div class="user-info">
           <h3>{{ userInfo.username }}</h3>

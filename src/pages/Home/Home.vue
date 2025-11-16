@@ -44,7 +44,7 @@
             <i class="iconfont icon-xuanxiang"></i>
             <span class="shop_header_title">附近商家</span>
           </div>
-          <ShopList/>
+          <ShopList :base-image-url="baseImageUrl" :shops="shops"/>
         </div>
       </div>
     </div>
