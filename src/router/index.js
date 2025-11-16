@@ -20,6 +20,11 @@ const Search = () => import('../pages/Search/Search.vue')
 const Order = () => import('../pages/Order/Order.vue')
 const Personal = () => import('../pages/Personal/Personal.vue')
 const AllCart = () => import('../pages/AllCart/AllCart')
+const MemberCenter = () => import('../pages/MemberCenter/MemberCenter')
+const PointManage = () => import('../pages/MemberCenter/PointManage/PointManage')
+const PrizeManage = () => import('../pages/MemberCenter/PrizeManage/PrizeManage')
+const ChangePassword = () => import('../pages/ChangePassword/ChangePassword')
+const UserInfo = () => import('../pages/UserInfo/UserInfo')
 Vue.use(VueRouter)
 
 export default new VueRouter({
@@ -55,6 +60,35 @@ export default new VueRouter({
       meta: {
         showFooter: true
       }
+    },
+    {
+      path: '/member-center',
+      component: MemberCenter,
+      meta: {
+        showFooter: true
+      },
+      children: [
+        {
+          path: 'point-manage',
+          component: PointManage
+        },
+        {
+          path: 'prize-manage',
+          component: PrizeManage
+        },
+        {
+          path: '',
+          redirect: 'point-manage'
+        }
+      ]
+    },
+    {
+      path: '/change-password',
+      component: ChangePassword
+    },
+    {
+      path: '/userinfo',
+      component: UserInfo
     },
     {
       path: '',
