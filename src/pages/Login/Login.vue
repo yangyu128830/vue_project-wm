@@ -50,6 +50,10 @@
           </div>
           <button class="login_submit">登录</button>
         </form>
+        <div class="register-link">
+          <span>没有账号？</span>
+          <a href="javascript:;" @click="$router.push('/register')" class="register-btn">立即注册</a>
+        </div>
         <a href="javascript:;" class="about_us">关于我们</a>
       </div>
       <a href="javascript:" class="go_back" @click="$router.back()">

@@ -117,7 +117,7 @@ export default {
   },
   [RESET_CART] (state) {
     // 将food中的count置为0
-    state.cartFoods.forEach(food => food.count = 0)
+    state.cartFoods.forEach(food => { food.count = 0 })
 
     // 清空购物车
     state.cartFoods = []
@@ -136,9 +136,9 @@ export default {
         return pretotal + (food.selected ? 1 : 0)
       }, 0)
       if (!trueCount || trueCount === state.cartFoods.length) {
-        state.cartFoods.forEach((food, index) => food.selected = !food.selected)
+        state.cartFoods.forEach((food, index) => { food.selected = !food.selected })
       } else {
-        state.cartFoods.forEach((food, index) => food.selected = true)
+        state.cartFoods.forEach((food, index) => { food.selected = true })
       }
     }
     storage.saveCartFoods(state.cartFoods)
