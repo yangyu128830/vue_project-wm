@@ -16,7 +16,7 @@ spring:
       time: HH:mm:ss
 
 server:
-  port: 8082
+  port: 8083
   servlet:
     context-path: /api
 

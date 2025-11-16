@@ -48,6 +48,49 @@ public class ShopsController {
         return response;
     }
 
+    // 模拟商铺信息数据
+    private Map<String, Object> getShopInfoData() {
+        Map<String, Object> shopInfo = new HashMap<>();
+        shopInfo.put("id", 1);
+        shopInfo.put("name", "美食店铺1");
+        shopInfo.put("address", "北京市朝阳区XX路1号");
+        shopInfo.put("phone", "13800138001");
+        shopInfo.put("rating", 4.5);
+        shopInfo.put("opening_hours", Arrays.asList("08:00", "22:00"));
+        return shopInfo;
+    }
+
+    // 获取商铺评价列表
+    @GetMapping("/shop_ratings")
+    public Map<String, Object> getShopRatings() {
+        Map<String, Object> response = new HashMap<>();
+        response.put("code", 0);
+        response.put("data", getRatingsList());
+        return response;
+    }
+
+    // 模拟商铺评价数据
+    private List<Map<String, Object>> getRatingsList() {
+        List<Map<String, Object>> ratings = new ArrayList<>();
+        Map<String, Object> rating1 = new HashMap<>();
+        rating1.put("id", 1);
+        rating1.put("username", "用户1");
+        rating1.put("score", 5);
+        rating1.put("text", "这家店的食物非常美味！");
+        rating1.put("time", "2023-05-15 12:00:00");
+        ratings.add(rating1);
+
+        Map<String, Object> rating2 = new HashMap<>();
+        rating2.put("id", 2);
+        rating2.put("username", "用户2");
+        rating2.put("score", 4);
+        rating2.put("text", "这家店的服务态度很好！");
+        rating2.put("time", "2023-05-14 18:00:00");
+        ratings.add(rating2);
+
+        return ratings;
+    }
+
     // 模拟商铺列表数据
     private List<Map<String, Object>> getShopList() {
         List<Map<String, Object>> shops = new ArrayList<>();

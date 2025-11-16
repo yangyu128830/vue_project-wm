@@ -45,10 +45,10 @@ export const reqSubmitOrder = (order) => ajax(BASE_URL + '/submit_order', order,
 export const reqOrders = (userId) => ajax(BASE_URL + `/orders/${userId}`)
 
 // 获取商品
-export const reqShopGoods = () => ajax('/shop_goods')
+export const reqShopGoods = () => ajax(BASE_URL + '/shop_goods')
 
 // 获取评价
-export const reqShopRatings = () => ajax('/shop_ratings')
+export const reqShopRatings = () => ajax(BASE_URL + '/shop_ratings')
 
 // 获取商家信息
-export const reqShopInfo = () => ajax('/shop_info')
+export const reqShopInfo = () => ajax(BASE_URL + '/shop_info')

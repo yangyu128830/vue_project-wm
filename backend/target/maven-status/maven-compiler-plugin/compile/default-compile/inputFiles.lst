@@ -1,9 +1,12 @@
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\controller\UserController.java
+D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\controller\FoodCategoryController.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\entity\User.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\repository\MemberPointsRepository.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\service\UserService.java
+D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\controller\PositionController.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\entity\MemberPoints.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\repository\PrizeRepository.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\BackendApplication.java
+D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\controller\ShopsController.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\entity\Prize.java
 D:\AAA-traecnworkplace\vue_project-wm\backend\src\main\java\com\vueproject\backend\repository\UserRepository.java
