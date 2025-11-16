@@ -92,6 +92,18 @@
               </span>
           </div>
         </a>
+        <!-- 修改密码 -->
+        <a href="/change-password" class="my_order">
+            <span>
+              <i class="iconfont icon-lock"></i>
+            </span>
+          <div class="my_order_div">
+            <span>修改密码</span>
+            <span class="my_order_icon">
+                <i class="iconfont icon-jiantou1"></i>
+              </span>
+          </div>
+        </a>
       </section>
       <section class="profile_my_order border-1px" style="margin: 10px">
         <mt-button type="danger" style="width:100% " @click="logout" v-if="userInfo._id">退出登录</mt-button>

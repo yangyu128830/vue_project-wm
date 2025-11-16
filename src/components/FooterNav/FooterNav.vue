@@ -24,6 +24,12 @@
       </span>
       <span>我的</span>
     </router-link>
+    <router-link  class="guide_item" :class="{on : '/member-center' === $route.path}" to="/member-center">
+      <span class="item_icon">
+        <i class="iconfont icon-vip"></i>
+      </span>
+      <span>会员中心</span>
+    </router-link>
   </div>
 </template>
 

@@ -38,7 +38,7 @@
 <script>
 import { MessageBox, Toast } from 'mint-ui'
 import CartControl from './CartControl.vue'
-import { reqSubmitOrder } from '../../api/order.js'
+import { reqSubmitOrder } from '../../api/index.js'
 
 export default {
   name: 'ShopCart',
