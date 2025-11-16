@@ -25,6 +25,7 @@ const PointManage = () => import('../pages/MemberCenter/PointManage/PointManage'
 const PrizeManage = () => import('../pages/MemberCenter/PrizeManage/PrizeManage')
 const ChangePassword = () => import('../pages/ChangePassword/ChangePassword')
 const UserInfo = () => import('../pages/UserInfo/UserInfo')
+const Register = () => import('../pages/Register/Register')
 Vue.use(VueRouter)
 
 export default new VueRouter({
@@ -119,6 +120,10 @@ export default new VueRouter({
           redirect: 'shopgoods'
         }
       ]
+    },
+    {
+      path: '/register',
+      component: Register
     }
   ]
 })

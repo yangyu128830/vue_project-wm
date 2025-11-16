@@ -51,7 +51,7 @@
 <script>
 export default {
   name: 'UserInfo',
-  data() {
+  data () {
     return {
       user: {
         avatar: 'https://via.placeholder.com/100',
@@ -63,10 +63,10 @@ export default {
     }
   },
   methods: {
-    triggerAvatarUpload() {
+    triggerAvatarUpload () {
       this.$refs.avatarUpload.click()
     },
-    handleAvatarUpload(e) {
+    handleAvatarUpload (e) {
       // 头像上传逻辑
       const file = e.target.files[0]
       if (file) {
@@ -77,7 +77,7 @@ export default {
         reader.readAsDataURL(file)
       }
     },
-    getAINickname() {
+    getAINickname () {
       // AI推荐昵称逻辑
       const nicknames = [
         '阳光男孩', '快乐女孩', '吃货达人', '运动健将', '文艺青年',
@@ -87,7 +87,7 @@ export default {
       this.user.name = nicknames[randomIndex]
       alert('AI推荐昵称: ' + this.user.name)
     },
-    bindWechat() {
+    bindWechat () {
       if (this.user.wechat) {
         // 解绑微信逻辑
         this.user.wechat = ''
@@ -98,7 +98,7 @@ export default {
         alert('微信绑定成功')
       }
     },
-    bindEmail() {
+    bindEmail () {
       if (this.user.email) {
         // 解绑邮箱逻辑
         this.user.email = ''
@@ -109,7 +109,7 @@ export default {
         alert('邮箱绑定成功')
       }
     },
-    saveUserInfo() {
+    saveUserInfo () {
       // 保存用户信息逻辑
       alert('个人信息保存成功')
       this.$router.go(-1)

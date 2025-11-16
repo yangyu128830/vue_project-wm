@@ -142,6 +142,7 @@ export default {
     ShopList
   },
   mounted () {
+    /* eslint-disable no-new */
     new Swiper('.swiper-container', {
       pagination: {
         el: '.swiper-pagination'

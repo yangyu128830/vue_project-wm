@@ -35,6 +35,9 @@ export const reqUserInfo = () => ajax(BASE_URL + '/userinfo')
 // [10、用户登出](#10用户登出)<br/>// 用户登出
 export const reqLogOut = () => ajax(BASE_URL + '/logout')
 
+// [11、用户注册](#11用户注册)<br/>
+export const reqRegister = (phone, password, code) => ajax(BASE_URL + '/register', {phone, password, code}, 'POST')
+
 // 提交订单
 export const reqSubmitOrder = (order) => ajax(BASE_URL + '/submit_order', order, 'POST')
 

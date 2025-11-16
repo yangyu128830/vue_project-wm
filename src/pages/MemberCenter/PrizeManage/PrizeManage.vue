@@ -1,58 +1,81 @@
 <template>
-  <div class="prize-manage">
-    <header class="header">
-      <router-link to="/member-center" class="back-btn">
-        <i class="iconfont icon-fanhui"></i>
-      </router-link>
-      <div class="header_title">奖品管理</div>
-    </header>
-    <section class="prize-list">
-      <div v-for="prize in prizeList" :key="prize.id" class="prize-item">
-        <div class="prize-info">
-          <div class="prize-name">{{ prize.name }}</div>
-          <div class="prize-level">
-            适用等级: {{ prize.levels.join(', ') }}
-          </div>
-          <div class="prize-description">{{ prize.description }}</div>
-        </div>
-        <div class="prize-action">
-          <button @click="editPrize(prize)" class="edit-btn">编辑</button>
-          <button @click="deletePrize(prize)" class="delete-btn">删除</button>
-        </div>
-      </div>
-    </section>
-    <button @click="addPrize" class="add-btn">
-      <i class="iconfont icon-jiahao"></i> 添加奖品
-    </button>
-    <!-- 编辑奖品弹窗 -->
-    <div v-if="showEditModal" class="modal">
-      <div class="modal-content">
+  <div class="prize-manage-container">
+    <div class="header">
+      <h2>奖品管理</h2>
+      <button @click="showAddModal = true" class="add-btn">添加奖品</button>
+    </div>
+    <div class="search-bar">
+      <input 
+        type="text" 
+        placeholder="搜索奖品名称"
+        v-model="searchQuery"
+        @input="searchPrize"
+      />
+      <button @click="searchPrize">搜索</button>
+    </div>
+    <div class="prize-list">
+      <table>
+        <thead>
+          <tr>
+            <th>奖品ID</th>
+            <th>名称</th>
+            <th>类型</th>
+            <th>积分</th>
+            <th>库存</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="prize in filteredPrizes" :key="prize.id">
+            <td>{{ prize.id }}</td>
+            <td>{{ prize.name }}</td>
+            <td>{{ prize.type }}</td>
+            <td>{{ prize.points }}</td>
+            <td>{{ prize.stock }}</td>
+            <td>
+              <button @click="editPrize(prize)">编辑</button>
+              <button @click="deletePrize(prize)">删除</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 奖品编辑/添加弹窗 -->
+    <div v-if="showEditModal || showAddModal" class="modal-overlay" @click="closeModal">
+      <div class="modal-container" @click.stop>
         <div class="modal-header">
-          <h3>编辑奖品</h3>
-          <button @click="showEditModal = false" class="close-btn">×</button>
+          <h3>{{ showAddModal ? '添加奖品' : '编辑奖品' }}</h3>
+          <button class="close-btn" @click="closeModal">×</button>
         </div>
         <div class="modal-body">
           <div class="form-group">
             <label>奖品名称</label>
-            <input type="text" v-model="currentPrize.name" class="form-control">
+            <input type="text" v-model="currentPrize.name" required />
           </div>
           <div class="form-group">
-            <label>适用等级</label>
-            <div class="level-checkboxes">
-              <label v-for="level in allLevels" :key="level.value">
-                <input type="checkbox" v-model="currentPrize.levels" :value="level.label">
-                {{ level.label }}
-              </label>
-            </div>
+            <label>奖品类型</label>
+            <select v-model="currentPrize.type">
+              <option value="虚拟">虚拟</option>
+              <option value="实物">实物</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>所需积分</label>
+            <input type="number" v-model="currentPrize.points" required />>
+          </div>
+          <div class="form-group">
+            <label>库存数量</label>
+            <input type="number" v-model="currentPrize.stock" required />>
           </div>
           <div class="form-group">
             <label>奖品描述</label>
-            <textarea v-model="currentPrize.description" class="form-control"></textarea>
+            <textarea v-model="currentPrize.description" rows="3"></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button @click="savePrize" class="save-btn">保存</button>
-          <button @click="showEditModal = false" class="cancel-btn">取消</button>
+          <button @click="savePrize">保存</button>
+          <button @click="closeModal">取消</button>
         </div>
       </div>
     </div>
@@ -62,187 +85,179 @@
 <script>
 export default {
   name: 'PrizeManage',
-  data() {
+  data () {
     return {
-      prizeList: [
-        { id: 1, name: '豪华大礼包', levels: ['优秀'], description: '等级优秀会员专享豪华大礼包' },
-        { id: 2, name: '精美小礼品', levels: ['优秀', '良好'], description: '等级优秀和良好会员专享精美小礼品' },
-        { id: 3, name: '积分兑换券', levels: ['优秀', '良好', '一般'], description: '等级优秀、良好和一般会员专享积分兑换券' },
-        { id: 4, name: '参与奖', levels: ['优秀', '良好', '一般', '较差'], description: '所有会员均可领取参与奖' }
-      ],
+      searchQuery: '',
       showEditModal: false,
+      showAddModal: false,
       currentPrize: {},
-      allLevels: [
-        { value: 'excellent', label: '优秀' },
-        { value: 'good', label: '良好' },
-        { value: 'general', label: '一般' },
-        { value: 'poor', label: '较差' }
+      prizeList: [
+        { id: 1, name: '手机', type: '实物', points: 5000, stock: 10, description: '最新款智能手机' },
+        { id: 2, name: '话费充值', type: '虚拟', points: 100, stock: 100, description: '50元话费充值' },
+        { id: 3, name: '蓝牙耳机', type: '实物', points: 800, stock: 50, description: '无线蓝牙耳机' },
+        { id: 4, name: '电影票', type: '虚拟', points: 200, stock: 200, description: '两张电影票' },
+        { id: 5, name: '充电宝', type: '实物', points: 300, stock: 80, description: '便携式充电宝' }
       ]
     }
   },
+  computed: {
+    filteredPrizes () {
+      if (!this.searchQuery) return this.prizeList
+      return this.prizeList.filter(prize =>
+        prize.name.includes(this.searchQuery)
+      )
+    },
+    isFormValid () {
+      return this.currentPrize.name && this.currentPrize.points && this.currentPrize.stock
+    }
+  },
   methods: {
-    editPrize(prize) {
-      this.currentPrize = JSON.parse(JSON.stringify(prize))
-      this.showEditModal = true
+    searchPrize () {
+      // 搜索逻辑
     },
-    deletePrize(prize) {
-      const index = this.prizeList.findIndex(item => item.id === prize.id)
-      if (index !== -1) {
-        this.prizeList.splice(index, 1)
+    editPrize (prize) {
+      this.currentPrize = Object.assign({}, prize)
+      this.showEditModal = true
+      this.showAddModal = false
+    },
+    deletePrize (prize) {
+      if (confirm('确定删除该奖品吗？')) {
+        const index = this.prizeList.findIndex(item => item.id === prize.id)
+        if (index !== -1) {
+          this.prizeList.splice(index, 1)
+        }
       }
     },
-    addPrize() {
-      this.currentPrize = { id: Date.now(), name: '', levels: [], description: '' }
-      this.showEditModal = true
-    },
-    savePrize() {
-      const index = this.prizeList.findIndex(item => item.id === this.currentPrize.id)
-      if (index !== -1) {
-        this.prizeList[index] = this.currentPrize
-      } else {
+    savePrize () {
+      if (this.showAddModal) {
+        // 添加奖品
+        this.currentPrize.id = Date.now()
         this.prizeList.push(this.currentPrize)
+      } else {
+        // 编辑奖品
+        const index = this.prizeList.findIndex(item => item.id === this.currentPrize.id)
+        if (index !== -1) {
+          this.prizeList[index] = this.currentPrize
+        }
       }
+      // 保存到服务器
+      console.log('保存奖品:', this.currentPrize)
+      this.closeModal()
+    },
+    closeModal () {
       this.showEditModal = false
+      this.showAddModal = false
+      this.currentPrize = {}
     }
   }
 }
 </script>
 
 <style lang="stylus" scoped>
-.prize-manage
+.prize-manage-container
+  margin 0 20px
   .header
-    position relative
-    background-color #02a774
-    color #fff
-    height 45px
-    line-height 45px
-    text-align center
-    font-size 20px
-    .back-btn
-      position absolute
-      left 15px
-      top 0
-      color #fff
-      .icon-fanhui
-        font-size 24px
-  .prize-list
-    margin 10px 0
-    background #fff
-    .prize-item
-      display flex
-      justify-content space-between
-      align-items flex-start
-      padding 15px 20px
-      border-bottom 1px solid #f1f1f1
-      &:last-child
-        border-bottom none
-      .prize-name
-        font-size 18px
-        font-weight bold
-        margin-bottom 5px
-      .prize-level
-        color #666
-        margin-bottom 5px
-      .prize-description
-        color #999
-        font-size 14px
-      .prize-action
-        margin-left 15px
-        .edit-btn
-          margin-bottom 5px
-          padding 3px 8px
-          background #1890ff
-          color #fff
-          border none
-          border-radius 3px
-          font-size 12px
-        .delete-btn
-          padding 3px 8px
-          background #f5222d
-          color #fff
-          border none
-          border-radius 3px
-          font-size 12px
-  .add-btn
-    position fixed
-    bottom 70px
-    right 20px
-    width 60px
-    height 60px
-    border none
-    background #02a774
-    color #fff
-    border-radius 50%
-    font-size 14px
-    box-shadow 0 2px 10px rgba(0,0,0,0.2)
-    z-index 100
-    .icon-jiahao
+    margin-bottom 20px
+    h2
       font-size 24px
-      margin-bottom 5px
-  .modal
-    position fixed
-    top 0
-    left 0
-    width 100%
-    height 100%
-    background rgba(0,0,0,0.5)
+      margin 0
+  .search-bar
     display flex
-    justify-content center
-    align-items center
-    z-index 200
-    .modal-content
-      background #fff
-      width 90%
-      max-width 400px
-      border-radius 8px
-      .modal-header
-        display flex
-        justify-content space-between
-        align-items center
-        padding 15px
+    margin-bottom 20px
+    input
+      flex 1
+      padding 10px
+      border 1px solid #ccc
+      border-radius 4px
+      margin-right 10px
+    button
+      padding 0 20px
+      background-color #007bff
+      color #fff
+      border none
+      border-radius 4px
+      cursor pointer
+  .prize-list
+    table
+      width 100%
+      border-collapse collapse
+      th, td
+        padding 12px
         border-bottom 1px solid #eee
-        h3
-          margin 0
-        .close-btn
-          border none
-          background none
-          font-size 24px
-          color #999
-      .modal-body
-        padding 15px
-        .form-group
-          margin-bottom 15px
-          label
-            display block
-            margin-bottom 5px
-            color #333
-          .form-control
-            width 100%
-            padding 8px
-            border 1px solid #ddd
-            border-radius 4px
-          .level-checkboxes
-            display flex
-            flex-wrap wrap
-            label
-              margin-right 15px
-              margin-bottom 5px
-      .modal-footer
-        display flex
-        justify-content flex-end
-        padding 15px
-        border-top 1px solid #eee
-        .save-btn
-          margin-right 10px
-          padding 8px 15px
-          background #02a774
+      th
+        text-align left
+        background-color #f5f5f5
+      button
+        margin-right 10px
+        padding 5 15px
+        border none
+        border-radius 4px
+        cursor pointer
+        &:first-child
+          background-color #28a745
           color #fff
-          border none
-          border-radius 4px
-        .cancel-btn
-          padding 8px 15px
-          background #fff
-          color #333
-          border 1px solid #ddd
-          border-radius 4px
+        &:last-child
+          background-color #dc3545
+          color #fff
+
+.modal-overlay
+  position fixed
+  top 0
+  left 0
+  right 0
+  bottom 0
+  background-color rgba(0, 0, 0, 0.5)
+  display flex
+  justify-content center
+  align-items center
+
+.modal-container
+  width 500px
+  max-width 90%
+  background-color #fff
+  border-radius 8px
+  padding 20px
+
+.modal-header
+  display flex
+  justify-content space-between
+  align-items center
+  margin-bottom 20px
+  h3
+    margin 0
+  .close-btn
+    background none
+    border none
+    font-size 24px
+    cursor pointer
+
+.modal-body
+  margin-bottom 20px
+  .form-group
+    margin-bottom 15px
+    label
+      display block
+      margin-bottom 5px
+      font-weight bold
+    input, select, textarea
+      width 100%
+      padding 8px
+      border 1px solid #ccc
+      border-radius 4px
+
+.modal-footer
+  display flex
+  justify-content flex-end
+  button
+    margin-left 10px
+    padding 8 20px
+    border none
+    border-radius 4px
+    cursor pointer
+    &:first-child
+      background-color #007bff
+      color #fff
+    &:last-child
+      background-color #6c757d
+      color #fff
 </style>
