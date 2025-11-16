@@ -80,7 +80,7 @@ export default {
       if (!this.validateForm()) {
         return
       }
-      
+
       try {
         this.loading = true
         // 注册逻辑

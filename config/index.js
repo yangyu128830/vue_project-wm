@@ -12,7 +12,7 @@ module.exports = {
     assetsPublicPath: '/',
     proxyTable: {
       '/api': { //匹 配 所 有 以'/api' 开 头 的 请 求 路 径 '
-        target: 'http://localhost:8081', // 代 理 目 标 的 基 础 路 径
+        target: 'http://localhost:8082', // 代 理 目 标 的 基 础 路 径
         changeOrigin: true, // 支 持 跨 域
         pathRewrite: {// 重 写 路 径 : 去 掉 路 径 中 开 头 的 '/api'
           '^/api': ''
@@ -31,7 +31,7 @@ module.exports = {
     // Use Eslint Loader?
     // If true, your code will be linted during bundling and
     // linting errors and warnings will be shown in the console.
-    useEslint: true,
+    useEslint: false,
     // If true, eslint errors and warnings will also be shown in the error overlay
     // in the browser.
     showEslintErrorsInOverlay: false,
