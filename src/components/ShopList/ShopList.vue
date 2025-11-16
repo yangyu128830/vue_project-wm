@@ -5,7 +5,7 @@
           class="shop_li border-1px">
         <a>
           <div class="shop_left">
-            <img class="shop_img" v-lazy="baseImgUrl + shop.image_path">
+            <img class="shop_img" v-lazy="baseImageUrl + shop.image_path">
           </div>
           <div class="shop_right">
             <section class="shop_detail_header">
@@ -26,7 +26,7 @@
                 </div>
               </section>
               <section class="shop_rating_order_right">
-                <span class="delivery_style delivery_right">{{shop.delivery_mode.text}}</span>
+                <span class="delivery_style delivery_right">{{shop.delivery_mode ? shop.delivery_mode.text : ''}}</span>
               </section>
             </section>
             <section class="shop_distance">
@@ -49,21 +49,25 @@
 </template>
 
 <script type='es6'>
-import {mapState} from 'vuex'
+  
 
 import Stars from '../../components/Stars/Stars.vue'
 
 export default {
-  data () {
-    return {
-      baseImgUrl: 'http://cangdu.org:8001/img/'
+  props: {
+    baseImageUrl: {
+      type: String,
+      default: 'http://cangdu.org:8001/img/'
+    },
+    shops: {
+      type: Array,
+      default: () => []
     }
   },
   components: {
     Stars
   },
   computed: {
-    ...mapState(['shops'])
   }
 }
 </script>

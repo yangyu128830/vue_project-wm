@@ -52,6 +52,8 @@
 </template>
 
 <script>
+import { reqRegister } from '../../api'
+
 export default {
   name: 'Register',
   data () {
@@ -68,18 +70,33 @@ export default {
       passwordError: '',
       confirmPasswordError: '',
       emailError: '',
-      phoneError: ''
+      phoneError: '',
+      loading: false
     }
   },
   methods: {
-    register () {
+    async register () {
       // 表单验证
       if (!this.validateForm()) {
         return
       }
-      // 注册逻辑
-      alert('注册成功！')
-      this.$router.push('/login')
+      
+      try {
+        this.loading = true
+        // 注册逻辑
+        const response = await reqRegister(this.phone, this.password, '123456') // 暂时使用固定验证码
+        if (response) {
+          alert('注册成功！')
+          this.$router.push('/login')
+        } else {
+          alert('注册失败！')
+        }
+      } catch (error) {
+        console.error('注册失败:', error)
+        alert('注册失败，请稍后重试！')
+      } finally {
+        this.loading = false
+      }
     },
     validateForm () {
       let isValid = true
