@@ -1,14 +1,13 @@
 <template>
-  <div class="shopcart" :class="{ 'shopcart--select' : selectFoods.length, 'shopcart--full' : isShow }">
-    <div class="shopcart__content">
+  <div class="shopcart" :class="{ 'shopcart--select' : selectFoods?.length, 'shopcart--full' : isShow }"><div class="shopcart__content">
       <div class="shopcart__footer">
-        <div class="shopcart__pay" @click="toPay">
-          <span class="shopcart__pay--text">¥{{ totalPrice.toFixed(2) }}</span>
+          <div class="shopcart__pay" @click="toPay">
+            <span class="shopcart__pay--text">¥{{ totalPrice?.toFixed(2) }}</span>
+          </div>
+          <div class="shopcart__submit" @click="submitOrder">
+            <span class="shopcart__submit--text">提交订单</span>
+          </div>
         </div>
-        <div class="shopcart__submit" @click="submitOrder">
-          <span class="shopcart__submit--text">提交订单</span>
-        </div>
-      </div>
       <div class="shopcart__body">
         <div class="shopcart__body--header">
           <div class="shopcart__body--title">购物车</div>
@@ -18,10 +17,10 @@
           <ul class="shopcart__body--list">
             <li class="shopcart__body--item" v-for="(food, index) in cartFoods" :key="index">
               <div class="shopcart__body--item-left">
-                <img class="shopcart__body--item-image" :src="food.image" alt="">
+                <img class="shopcart__body--item-image" :src="food?.image" alt="">
                 <div class="shopcart__body--item-info">
-                  <div class="shopcart__body--item-name">{{ food.name }}</div>
-                  <div class="shopcart__body--item-price">¥{{ food.price.toFixed(2) }}</div>
+                  <div class="shopcart__body--item-name">{{ food?.name }}</div>
+                  <div class="shopcart__body--item-price">¥{{ food?.price?.toFixed(2) }}</div>
                 </div>
               </div>
               <div class="shopcart__body--item-right">
@@ -52,25 +51,25 @@ export default {
   },
   computed: {
     shopInfo () {
-      return this.$store.state.shopInfo
+      return this.$store.state.shopInfo || {}
     },
     cartFoods () {
-      return this.$store.getters.cartFoods
+      return this.$store.getters.cartFoods || []
     },
     totalCount () {
-      return this.$store.getters.totalCount
+      return this.$store.getters.totalCount || 0
     },
     totalPrice () {
-      return this.$store.getters.totalPrice
+      return this.$store.getters.totalPrice || 0
     },
     selectFoods () {
-      return this.$store.getters.selectFoods
+      return this.$store.getters.selectFoods || []
     },
     selectCount () {
-      return this.$store.getters.selectCount
+      return this.$store.getters.selectCount || 0
     },
     selectPrice () {
-      return this.$store.getters.selectPrice
+      return this.$store.getters.selectPrice || 0
     }
   },
   methods: {
@@ -85,14 +84,14 @@ export default {
       }, () => {})
     },
     submitOrder () {
-      if (this.totalPrice >= this.shopInfo.minPrice && this.totalCount > 0) {
+      if (this.totalPrice >= (this.shopInfo.minPrice || 0) && this.totalCount > 0) {
         // 提交订单到后端
         const order = {
           userId: this.$store.state.userInfo.id || 1, // 默认用户ID
           foods: this.cartFoods.map(food => ({
-            name: food.name,
-            price: food.price,
-            count: food.count
+            name: food?.name || '',
+            price: food?.price || 0,
+            count: food?.count || 0
           })),
           totalPrice: this.totalPrice
         }

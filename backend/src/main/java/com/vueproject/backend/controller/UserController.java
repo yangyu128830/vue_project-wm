@@ -1,11 +1,5 @@
 package com.vueproject.backend.controller;
 
-import com.github.cage.Cage;
-import com.github.cage.image.ConstantColorGenerator;
-import com.github.cage.image.Painter;
-import com.github.cage.image.ScaleConfig;
-import com.github.cage.image.SimpleImageFactory;
-import com.github.cage.token.RandomCharacterGeneratorFactory;
 import com.vueproject.backend.entity.User;
 import com.vueproject.backend.service.UserService;
 import com.wf.captcha.*;
@@ -88,9 +82,15 @@ public class UserController {
     public ResponseEntity<?> register(@RequestBody User user) {
         try {
             User registeredUser = userService.register(user);
-            return new ResponseEntity<>(registeredUser, HttpStatus.CREATED);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 0);
+            response.put("data", registeredUser);
+            return new ResponseEntity<>(response, HttpStatus.CREATED);
         } catch (RuntimeException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 1);
+            response.put("msg", e.getMessage());
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
 
@@ -102,9 +102,15 @@ public class UserController {
                 // 如果用户不存在，自动注册
                 loggedInUser = userService.register(user);
             }
-            return new ResponseEntity<>(loggedInUser, HttpStatus.OK);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 0);
+            response.put("data", loggedInUser);
+            return new ResponseEntity<>(response, HttpStatus.OK);
         } catch (RuntimeException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 1);
+            response.put("msg", e.getMessage());
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
 
@@ -112,9 +118,15 @@ public class UserController {
     public ResponseEntity<?> loginByPassword(@RequestBody User user) {
         try {
             User loggedInUser = userService.loginByPassword(user.getPhone(), user.getPassword());
-            return new ResponseEntity<>(loggedInUser, HttpStatus.OK);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 0);
+            response.put("data", loggedInUser);
+            return new ResponseEntity<>(response, HttpStatus.OK);
         } catch (RuntimeException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+            Map<String, Object> response = new HashMap<>();
+            response.put("code", 1);
+            response.put("msg", e.getMessage());
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
 
